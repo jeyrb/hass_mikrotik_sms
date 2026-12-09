@@ -14,7 +14,7 @@ repos:
       - id: pyupgrade
         args: [--py313-plus]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.4
+    rev: v0.17.6
     hooks:
      # Run the linter.
       - id: ruff
@@ -46,16 +46,17 @@ repos:
       - id: check-executables-have-shebangs
         stages: [manual]
       - id: check-json
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 'v2.4.1'
+  - repo: local
     hooks:
+      # the project's own environment, so mypy sees the Home Assistant and test packages in uv.lock
       - id: mypy
-        args:
-          - --pretty
-          - --explicit-package-bases
-          - --show-error-codes
-          - --show-error-context
-        additional_dependencies:
+        name: mypy
+        entry: uv run --frozen mypy --pretty --explicit-package-bases --show-error-codes --show-error-context --follow-untyped-imports
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+        exclude: docgen/.*\.py
+
           - homeassistant-stubs==2026.8.0
           - types-python-slugify==8.0.0.2
           - voluptuous-stubs==0.1.1
@@ -70,3 +71,12 @@ repos:
     - id: bandit
       args: ["-c", "pyproject.toml"]
       additional_dependencies: ["bandit[toml]"]
+  - repo: https://github.com/sirosen/texthooks
+    rev: 1.0.0
+    hooks:
+      # Non-breaking and other irregular spaces break Markdown headings and YAML (hq policies/project_standards.md).
+      - id: fix-spaces
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

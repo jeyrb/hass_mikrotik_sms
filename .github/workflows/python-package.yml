@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pull-requests: read
     strategy:
       fail-fast: false
@@ -37,7 +37,7 @@ jobs:
         uv run pytest . --junitxml=junit/test-results-${{ matrix.python-version }}.xml --cov=custom_components.mikrotik_sms --cov-report=xml --cov-report=html
 
     - name: HACS Action
-      uses: "hacs/action@main"
+      uses: "hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa"
       with:
         category: "integration"
         ignore: brands
@@ -48,8 +48,20 @@ jobs:
         path: junit/test-results-${{ matrix.python-version }}.xml
         # Use always() to always run this step to publish test results when there are test failures
       if: ${{ always() }}
+
+  docs:
+    # Only from main: a pull request's branch must not overwrite the published docs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
     - name: Deploy docs
-      # run in the build workflow since schemagen has homeassistant dependency
+      # needs the homeassistant dependency, hence uv rather than a plain docs build
       run: |
         uv sync --group docs
         uv run properdocs gh-deploy --force --config-file properdocs.yml

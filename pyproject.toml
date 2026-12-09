@@ -8,7 +8,6 @@ requires-python = ">=3.14.2"
 dependencies = [
     "homeassistant>=2026.4.0",
     "RouterOS-api>=0.21.0",
-    "async_timeout",
     "phonenumbers>=9.0.41",
     "pycares",
     "aiohttp",
@@ -27,7 +26,6 @@ dev=[
     "pytest-mock",
     "pytest-xdist",
     "pytest-icdiff",
-    "pre-commit",
     "ruff>=0.16.0",
     "codespell",
     "mypy",
