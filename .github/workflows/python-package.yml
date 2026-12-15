@@ -24,7 +24,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Install uv
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v7
       with:
@@ -59,7 +59,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7.0.1
     - name: Install uv
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
     - name: Deploy docs
       # needs the homeassistant dependency, hence uv rather than a plain docs build
       run: |
