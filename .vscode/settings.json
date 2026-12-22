@@ -20,5 +20,18 @@
     "python.analysis.inlayHints.callArgumentNames": "all",
     "python.analysis.inlayHints.functionReturnTypes": true,
     "python.analysis.inlayHints.pytestParameters": true,
-    "python.analysis.inlayHints.variableTypes": true
+    "python.analysis.inlayHints.variableTypes": true,
+    "debug.javascript.defaultRuntimeExecutable": {
+        "pwa-node": "/home/dev/.local/share/mise/shims/node"
+    },
+    "ty.path": [
+        "/home/dev/.local/share/mise/shims/ty"
+    ],
+    "ruff.path": [
+        "/home/dev/.local/share/mise/shims/ruff"
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+    "ruff.interpreter": [
+        "/home/dev/.local/share/mise/shims/python"
+    ]
 }

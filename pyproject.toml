@@ -6,7 +6,7 @@ dynamic = ["version"]
 requires-python = ">=3.14.2"
 
 dependencies = [
-    "homeassistant>=2026.4.0",
+    "homeassistant>=2026.12.2",
     "RouterOS-api>=0.21.0",
     "phonenumbers>=9.0.41",
     "pycares",
@@ -17,10 +17,10 @@ dependencies = [
 
 [dependency-groups]
 dev=[
-    "homeassistant-stubs",
-    "pytest>=9.0.3",
+    "pytest",
     "pytest-cov",
-    "pytest-homeassistant-custom-component>=0.13.348",
+    "pytest-asyncio",
+    "pytest-homeassistant>=2026.12.2",
     "pytest-asyncio",
     "pytest-unordered",
     "pytest-mock",
@@ -114,18 +114,18 @@ add-bounds = "major"
 [tool.ruff.lint]
 preview = true
 ignore = [
-    "W191","E111","E114","E117","D206","D300","Q000","Q001","COM812","COM819","ISC001","ISC002", # std formatter conflicts
-    "D203","D213", # other formatter clashes
-    "TD002","TD003","TD005","SIM102","SIM117","ANN002", "ANN003","SIM108",
-    "D103","D100","D101","D102","D104","D107","D415","D400","D415","ANN401",
-    "S101","C901","FURB113","PGH003",
-    "S602","S607"] # subprocess usage
+    "tab-indentation","indentation-with-invalid-multiple","indentation-with-invalid-multiple-comment","over-indented","docstring-tab-indentation","unconventional-docstring-quotes","bad-quotes-inline-string","bad-quotes-multiline-string","missing-trailing-comma","unnecessary-trailing-comma","single-line-implicit-string-concatenation","multi-line-implicit-string-concatenation", # std formatter conflicts
+    "incorrect-blank-line-before-class-docstring","multiline-docstring-summary-on-first-line", # other formatter clashes
+    "missing-todo-author","missing-todo-link","missing-todo-description","collapsible-if","multiple-with-statements","unannotated-args", "unannotated-kwargs","if-else-assignment-to-same-variable",
+    "undocumented-public-function","undocumented-public-module","undocumented-public-class","undocumented-public-method","undocumented-public-package","undocumented-public-init","docstring-summary-without-terminal-punctuation","docstring-summary-without-period","docstring-summary-without-terminal-punctuation","any-type",
+    "assert","complex-structure","repeated-append","blanket-type-ignore",
+    "subprocess-popen-with-shell-equals-true","start-process-with-partial-path"] # subprocess usage
 unfixable = ["B"]
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = []
-"**/{tests,docs}/*" = ["ANN201","ANN204","ANN001","ARG002","ARG001","ANN202","PT004","ARG001","SIM115"]
-"conftest.py" = ["ANN201","ANN204","ANN001","ARG002","ARG001","ANN202","PT004","ARG001","SIM115"]
+"**/{tests,docs}/*" = ["missing-return-annotation-for-public-function","missing-return-annotation-for-special-method","unannotated-parameter","unused-method-parameter","unused-function-parameter","missing-return-annotation-for-private-function","pytest-missing-fixture-name-underscore","unused-function-parameter","open-file-without-context-manager"]
+"conftest.py" = ["missing-return-annotation-for-public-function","missing-return-annotation-for-special-method","unannotated-parameter","unused-method-parameter","unused-function-parameter","missing-return-annotation-for-private-function","pytest-missing-fixture-name-underscore","unused-function-parameter","open-file-without-context-manager"]
 
 [tool.ruff.format]
 preview = true
