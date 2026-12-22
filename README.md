@@ -1,5 +1,3 @@
-[![Rhizomatics Open Source](https://avatars.githubusercontent.com/u/162821163?s=96&v=4)](https://github.com/rhizomatics)
-
 # Mikrotik SMS Notifier
 
 Notify implementation using the SMS service provided by an LTE modem on Mikrotik routers.
