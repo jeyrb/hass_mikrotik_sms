@@ -142,19 +142,17 @@ quiet-level = 2
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-testpaths = [
-    "tests",
-]
 norecursedirs = [
     ".git",
     "templates",
 ]
-
+testpaths = ["tests"]
 addopts = [
-    "--timeout=30",
+    # pytest-homeassistant installs respx, whose pytest plugin it asks to be switched off
+    "-p", "no:respx",
+     "--cov=custom_components.mikrotik_sms",
     "--cov-report=xml:cov.xml",
     "--cov-report=html",
     "--cov-report=term-missing",
-    "--cov=custom_components.mikrotik_sms",
-    "--cov-fail-under=50"
+    "--cov-fail-under=90",
 ]
